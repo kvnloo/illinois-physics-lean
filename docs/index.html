@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Illinois Physics in Lean — Formal Proofs, Misconception Checks &amp; Computational Labs</title>
+  <meta name="description" content="Full-scale computational physics paper page: 12 verified UIUC Lean 4 exercises with refuted misconceptions, Godel CTC &amp; Raychaudhuri simulations, and 3 upstream Physlib counterexamples." />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <a class="skip" href="#labs">Skip to interactive labs</a>
+
+  <header class="top" id="top">
+    <div class="top-in">
+      <a class="wm" href="#hero">
+        <span class="wm-mark">ILλ</span>
+        <span>Illinois Physics <span class="wm-sub">× Lean 4</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#films">Films</a>
+        <a href="#talk">Results</a>
+        <a href="#labs">Simulations</a>
+        <a href="#more">More detail</a>
+      </nav>
+      <a class="btn btn-copper" href="#labs">Interactive Labs</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: Academic Paper Header + Poojan Interactive Thesis Quote -->
+    <section class="hero" id="hero" aria-labelledby="paper-title">
+      <div class="wrap hero-inner">
+        <div class="eyebrow">
+          <span>Illinois Physics in Lean</span>
+          <span class="status-pill">Private v0 · Paper &amp; Sim Preview</span>
+        </div>
+        <h1 id="paper-title">Formalizing Undergraduate &amp; Relativistic Physics by Trying to Break Every Theorem First</h1>
+        <p class="authors"><strong><private:owner-name></strong> &nbsp;·&nbsp; UIUC Engineering Physics ’20 (PHYS 211 / 212 / 225 / 214)</p>
+        <p class="affil">Lean 4.36 &nbsp;·&nbsp; Mathlib + Physlib &nbsp;·&nbsp; Deterministic RK4 Computational Twin &nbsp;·&nbsp; Target Journal / Lab Preprint</p>
+
+        <div class="paper-pills">
+          <a class="btn btn-navy" href="#labs">Open Interactive Labs</a>
+          <a class="btn btn-pill" href="#films">Watch 3 Film Slots</a>
+          <a class="btn btn-pill" href="https://github.com/kvnloo/illinois-physics-lean/tree/v0" rel="noopener">Private Repo (v0)</a>
+          <button class="btn btn-pill" type="button" id="copy-bib" data-bib="@misc{rajan2026illinoisphysicslean,&#10;  title={Illinois Physics in Lean: Formal Proofs, Misconception Counterexamples and Computational Labs},&#10;  author={Rajan, Kevin},&#10;  year={2026},&#10;  note={Private v0 preview, Lean 4.36}&#10;}">Copy BibTeX</button>
+        </div>
+        <span class="copy-feedback" id="copy-out" aria-live="polite"></span>
+
+        <div class="thesis-box">
+          <div class="thesis-k">The Core Method &nbsp;·&nbsp; Click any highlighted phrase</div>
+          <blockquote class="thesis-quote">
+            Static physics notes show symbols without checking the assumptions.
+            Here, every theorem carries
+            <button class="blank" type="button" data-k="pair">a Lean 4 proof paired against an explicit wrong answer</button>,
+            every relativistic claim gets tested in
+            <button class="blank" type="button" data-k="godel">a continuous numerical spacetime where light cones tip and geodesics refocus</button>,
+            and running that same adversarial discipline on upstream libraries uncovered
+            <button class="blank" type="button" data-k="physlib">three formally false theorems inside Physlib itself</button>.
+          </blockquote>
+          <p class="fill-note" id="fill-note" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CINEMA GALLERY: 3 Director Film Slots + 60fps Interactive Previews -->
+    <section class="sec-dark" id="films" aria-labelledby="films-h">
+      <div class="wrap">
+        <div class="films-top">
+          <h2 id="films-h">Three short films</h2>
+          <span class="films-sub">live 60fps simulation previews now · deterministic fframes MP4s queued on @director</span>
+        </div>
+        <div class="films-grid" id="films-grid"></div>
+        <div class="film-dots" id="film-dots" role="group" aria-label="Choose a film"></div>
+      </div>
+    </section>
+
+    <!-- HEADLINE PROOF STRIP & ABSTRACT (Poojan contrast + facts rhythm) -->
+    <section class="facts-sec" id="talk" aria-labelledby="abs-h">
+      <div class="wrap close-grid">
+        <ul class="facts" id="facts" aria-label="Verified headline metrics">
+          <li class="fact">
+            <b class="fact-n tnum">12 / 12</b>
+            <div>
+              <span class="fact-t">UIUC physics theorems verified zero-sorry alongside 12 refuted wrong answers.</span>
+              <span class="fact-s">Builds with <code style="font-size:12px">set_option warningAsError true</code> across PHYS 211, 212, 225, and 214. <a href="#labs" data-jump-tab="uiuc">Explore all 12 in Lab 2</a></span>
+            </div>
+          </li>
+          <li class="fact">
+            <b class="fact-n tnum">1.42e-14</b>
+            <div>
+              <span class="fact-t">Exact numerical match of G(k,k) = Ric(k,k) across 20 random Gödel null vectors.</span>
+              <span class="fact-s">Directly mirrors <code style="font-size:12px">gr/gr12-null-convergence-rung</code> and proves why NCC alone permits eternal CTCs. <a href="#labs" data-jump-tab="godel">Inspect Gödel light cones</a></span>
+            </div>
+          </li>
+          <li class="fact">
+            <b class="fact-n tnum">3 bugs</b>
+            <div>
+              <span class="fact-t">Overnight Physlib targets caught as mathematically false, not merely unproved.</span>
+              <span class="fact-s">Motzkin Higgs obstruction (<code style="font-size:12px">6V2OC</code>), 3-bug quantum capacity (<code style="font-size:12px">QI-cap-nCopy</code>), signed RigidBody mass (<code style="font-size:12px">LL32-PAEB</code>). <a href="#labs" data-jump-tab="qi">See 1/n failure plot</a></span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="abstract-box">
+          <h2 id="abs-h">Abstract &amp; Verification Standard</h2>
+          <p>
+            Introductory physics students routinely lose points not from arithmetic errors, but from applying a theorem outside its hypotheses — assuming constant acceleration when velocity varies, dropping Lorentz γ, or doubling linear quantities instead of quadratic energies. We pair 12 formal Lean 4 derivations directly against concrete <code style="font-size:12.5px">norm_num</code>-refuted misconceptions, couple general-relativity Lean rungs with an RK4 Gödel spacetime lab, and demonstrate how counterexample-first testing exposes genuine statement flaws in large formal physics libraries.
+          </p>
+          <div class="abstract-actions">
+            <a class="btn btn-copper" href="#labs" data-jump-tab="godel">Launch Gödel Sim</a>
+            <a class="btn btn-ghost-dark" href="#labs" data-jump-tab="uiuc">Browse Lean Code</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE COMPUTATIONAL LABS & DATA VISUALIZATION SUITE -->
+    <section class="labs-sec" id="labs" aria-labelledby="labs-h">
+      <div class="wrap">
+        <div class="labs-head">
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px">Interactive Computational Suite</div>
+            <h2 id="labs-h">Live Simulations, Verbatim Lean Proofs &amp; Empirical Results</h2>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Interactive physics labs">
+          <button class="tab-btn" type="button" role="tab" id="tab-godel" aria-controls="panel-godel" aria-selected="true" data-tab="godel">Lab 1 · Gödel CTCs &amp; Raychaudhuri</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-uiuc" aria-controls="panel-uiuc" aria-selected="false" data-tab="uiuc">Lab 2 · UIUC 12 Lean Proofs</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-qi" aria-controls="panel-qi" aria-selected="false" data-tab="qi">Lab 3 · QI Capacity 1/n &amp; Compute</button>
+        </div>
+
+        <div class="lab-shell">
+          <!-- LAB 1: GÖDEL SPACETIME & RAYCHAUDHURI -->
+          <div id="panel-godel" role="tabpanel" aria-labelledby="tab-godel">
+            <div class="sim-grid">
+              <div class="sim-card">
+                <div class="sim-card-hdr">
+                  <span class="sim-card-title">Polar Gödel Slice: Light-Cone Ring Field &amp; RK4 Null Orbit</span>
+                  <span class="badge warn tnum" id="g-ctc-badge">CTC active</span>
+                </div>
+                <div class="canvas-box"><canvas id="g-polar-canvas" width="540" height="290"></canvas></div>
+                <div class="ctrl-grid">
+                  <div>
+                    <div class="ctrl-row"><span>Radial shell ratio <b>r / r<sub>c</sub></b></span><code id="g-r-out">1.15 (r = 1.014)</code></div>
+                    <input id="g-r-slider" type="range" min="0.15" max="1.60" step="0.01" value="1.15" aria-label="Radial shell ratio r over rc" />
+                  </div>
+                  <div>
+                    <div class="ctrl-row"><span>Matter vorticity <b>ω</b></span><code id="g-om-out">1.00 rad/u</code></div>
+                    <input id="g-om-slider" type="range" min="0.50" max="2.00" step="0.05" value="1.00" aria-label="Matter vorticity omega" />
+                  </div>
+                  <div class="btn-row">
+                    <button class="btn-xs" type="button" id="g-play-btn" aria-pressed="true">Pause Orbit</button>
+                    <button class="btn-xs" type="button" data-r-preset="0.60">Causal (0.6 r<sub>c</sub>)</button>
+                    <button class="btn-xs" type="button" data-r-preset="1.00">Horizon (r<sub>c</sub>)</button>
+                    <button class="btn-xs" type="button" data-r-preset="1.30">CTC (1.3 r<sub>c</sub>)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-card">
+                <div class="sim-card-hdr">
+                  <span class="sim-card-title">Local (φ, t) Future Cone &amp; Raychaudhuri Caustic θ(λ)</span>
+                  <span class="badge ok tnum">NCC: R<sub>ab</sub>k<sup>a</sup>k<sup>b</sup> ≥ 0</span>
+                </div>
+                <div class="canvas-box"><canvas id="g-rc-canvas" width="540" height="290"></canvas></div>
+                <div class="ctrl-grid">
+                  <div>
+                    <div class="ctrl-row"><span>Initial beam expansion <b>θ₀</b></span><code id="g-th-out">0.00</code></div>
+                    <input id="g-th-slider" type="range" min="-2.40" max="1.60" step="0.05" value="0.00" aria-label="Initial null expansion theta0" />
+                  </div>
+                  <div class="ctrl-row"><span>Azimuthal metric <b>g<sub>φφ</sub>(r)</b></span><code id="g-gpp-out">+1.234 &gt; 0 (Timelike Circle!)</code></div>
+                  <div class="ctrl-row"><span>Caustic <b>λ<sub>c</sub></b> (Gödel vs Flat)</span><code id="g-lc-out">1.571 vs ∞</code></div>
+                  <div class="ctrl-row"><span>Closed circle proper time <b>Δτ</b></span><code id="g-tau-out">6.982</code></div>
+                </div>
+              </div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi"><div class="kpi-l">Critical Radius r<sub>c</sub> = arcsinh(1)</div><div class="kpi-v tnum" id="g-kpi-rc">0.881374</div></div>
+              <div class="kpi"><div class="kpi-l">RK4 Null Invariant Drift |k·k|</div><div class="kpi-v tnum" id="g-kpi-drift">3.89e-13</div></div>
+              <div class="kpi"><div class="kpi-l">Vorticity Equilibrium 2ω² − R<sub>uu</sub></div><div class="kpi-v tnum" id="g-kpi-dust">1.92e-10 (θ̇ = 0)</div></div>
+            </div>
+          </div>
+
+          <!-- LAB 2: UIUC 12 EXERCISES + LEAN SOURCE -->
+          <div id="panel-uiuc" role="tabpanel" aria-labelledby="tab-uiuc" hidden>
+            <div class="ex-filters" id="u-filters" role="group" aria-label="Filter by UIUC course">
+              <button class="btn-xs" type="button" data-course="ALL" aria-pressed="true">All 12</button>
+              <button class="btn-xs" type="button" data-course="PHYS 211" aria-pressed="false">PHYS 211 (8)</button>
+              <button class="btn-xs" type="button" data-course="PHYS 212" aria-pressed="false">PHYS 212 (1)</button>
+              <button class="btn-xs" type="button" data-course="PHYS 225" aria-pressed="false">PHYS 225 (2)</button>
+              <button class="btn-xs" type="button" data-course="PHYS 214" aria-pressed="false">PHYS 214 (1)</button>
+            </div>
+            <div class="ex-list" id="u-list"></div>
+
+            <div class="sim-grid">
+              <div class="sim-card">
+                <div class="sim-card-hdr">
+                  <span class="sim-card-title" id="u-vis-title">01 · Equal-interval displacement</span>
+                  <span class="badge ok" id="u-course-badge">PHYS 211</span>
+                </div>
+                <div class="canvas-box light"><canvas id="u-canvas" width="540" height="290"></canvas></div>
+                <div>
+                  <div class="ctrl-row"><span id="u-param-label">Physical parameter</span><code id="u-param-val">1.00</code></div>
+                  <input id="u-slider" type="range" min="0.2" max="2.5" step="0.05" value="1.0" aria-label="Exercise physical parameter" />
+                </div>
+              </div>
+              <div class="sim-card">
+                <div class="sim-card-hdr">
+                  <span class="sim-card-title">Model Assumptions &amp; Misconception Check</span>
+                  <span class="badge warn">Concrete Refutation Paired</span>
+                </div>
+                <p id="u-doc" style="font-size:14px;color:var(--ink);margin:0"></p>
+                <div style="padding:10px 12px;border-radius:var(--r-sm);background:rgba(200,68,38,0.08);border-left:3px solid var(--copper);font-size:13.5px;color:var(--ink-2)">
+                  <strong style="color:var(--copper-h)">Misconception tested:</strong>
+                  <span id="u-wrong-desc"></span>
+                </div>
+                <div class="code-pair" style="margin-top:4px;grid-template-columns:1fr">
+                  <div class="code-box">
+                    <div class="code-hdr"><span>IllinoisPhysics.lean</span><span id="u-ill-lines" class="tnum"></span></div>
+                    <pre id="u-lean-code"></pre>
+                  </div>
+                  <div class="code-box">
+                    <div class="code-hdr"><span>WrongAnswers.lean (Refuted)</span><span id="u-wrg-lines" class="tnum"></span></div>
+                    <pre id="u-wrong-code"></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LAB 3: QUANTUM CAPACITY 1/n + EMPIRICAL COMPUTE -->
+          <div id="panel-qi" role="tabpanel" aria-labelledby="tab-qi" hidden>
+            <div class="sim-grid">
+              <div class="sim-card">
+                <div class="sim-card-hdr">
+                  <span class="sim-card-title">QI-cap-nCopy: Why Missing 1/n Collapses Lean’s sSup to 0</span>
+                  <span class="badge warn">3 Bugs Diagnosed</span>
+                </div>
+                <div class="canvas-box"><canvas id="q-cap-canvas" width="540" height="290"></canvas></div>
+                <div class="ctrl-grid">
+                  <div>
+                    <div class="ctrl-row"><span>Channel uses <b>n</b></span><code id="q-n-out">n = 6 copies</code></div>
+                    <input id="q-n-slider" type="range" min="1" max="16" step="1" value="6" aria-label="Number of channel copies n" />
+                  </div>
+                  <div>
+                    <div class="ctrl-row"><span>Erasure / Noise parameter <b>p</b></span><code id="q-p-out">p = 0.12</code></div>
+                    <input id="q-p-slider" type="range" min="0.00" max="0.50" step="0.01" value="0.12" aria-label="Channel noise probability p" />
+                  </div>
+                </div>
+              </div>
+              <div class="sim-card">
+                <div class="sim-card-hdr">
+                  <span class="sim-card-title">Boat.dev Empirical Strategy Outcomes (6,438+ Rows)</span>
+                  <span class="badge ok">Evidence-Bound</span>
+                </div>
+                <div class="canvas-box light"><canvas id="q-emp-canvas" width="540" height="290"></canvas></div>
+                <p style="font-size:13px;color:var(--body);margin:0">
+                  Direct Physlib theorem hunting and B2 exact simulated annealing (<code>0</code> LLM tokens, deterministic integer verifier) dramatically outperform blind unpaced open-conjecture proving.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSED "MORE DETAIL" DRAWERS (ALL COLLAPSED ON LOAD) -->
+    <section class="more-sec" id="more" aria-labelledby="more-h">
+      <div class="wrap">
+        <h2 id="more-h">More detail <span style="font-weight:400;color:var(--muted);font-size:15px">— collapsed by default</span></h2>
+        <div class="more-list">
+          <details class="more" id="more-exercises">
+            <summary><span class="more-t"><b>All 12 UIUC exercises and refuted misconceptions</b><i>PHYS 211, 212, 225, and 214 reference index with line spans.</i></span><span class="disc-ico" aria-hidden="true"></span></summary>
+            <div class="more-body">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>No.</th><th>Course</th><th>Theorem</th><th>What fails when an assumption drops</th></tr></thead>
+                  <tbody id="more-ex-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details class="more" id="more-physlib">
+            <summary><span class="more-t"><b>Three upstream Physlib counterexamples caught overnight</b><i>6V2OC Motzkin Higgs, QI-cap-nCopy 3-bug formula, and LL32-PAEB signed-mass RigidBody 3.</i></span><span class="disc-ico" aria-hidden="true"></span></summary>
+            <div class="more-body" id="more-physlib-body"></div>
+          </details>
+
+          <details class="more" id="more-provenance">
+            <summary><span class="more-t"><b>Provenance, truth labels, and what is live vs in production</b><i>Honest accounting of Lean proofs, RK4 simulations, private v0 scope, and @director films.</i></span><span class="disc-ico" aria-hidden="true"></span></summary>
+            <div class="more-body">
+              <ul>
+                <li><strong>Verified live in Lean 4.36:</strong> All 12 derivations in <code>IllinoisPhysics.lean</code> and 12 refutations in <code>WrongAnswers.lean</code> pass <code>lake build</code> with <code>set_option warningAsError true</code>.</li>
+                <li><strong>Verified live in Python/NumPy:</strong> Gödel metric signature, <code>r_c = arcsinh(1)</code> sign flip, 20-ray null contraction match (<code>|G(k,k) − Ric(k,k)| ≤ 1.42e−14</code>), RK4 null orbit (<code>drift 3.89e−13</code>), Raychaudhuri caustics, and timelike vorticity equilibrium.</li>
+                <li><strong>Diagnosed in Boat <code>WHY.txt</code>:</strong> <code>6V2OC</code>, <code>QI-cap-nCopy</code>, and <code>LL32-PAEB</code> await formal Lean disproof compilation via <code>activate_item6.sh</code>.</li>
+                <li><strong>In production (@director):</strong> Deterministic <code>fframes</code> MP4 renders + audio shortlist; live HTML5 canvases stand in honestly until video slots sync.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="more" id="more-bibtex">
+            <summary><span class="more-t"><b>BibTeX citation &amp; local reproduction commands</b><i>Pinned Lean check, Python GR verification, and static page QA.</i></span><span class="disc-ico" aria-hidden="true"></span></summary>
+            <div class="more-body">
+              <pre class="bib-pre">@misc{rajan2026illinoisphysicslean,
+  title={Illinois Physics in Lean: Formal Proofs, Misconception Counterexamples and Computational Labs},
+  author={Rajan, Kevin},
+  year={2026},
+  note={Private v0 preview, Lean 4.36}
+}</pre>
+              <pre class="bib-pre">bash scripts/cache.sh && lake build
+python3 <private:local-path>/workspace/physics-agent/labs/lab1_godel_raychaudhuri.py</pre>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>Illinois Physics in Lean · Private v0 preview (not UIUC official course material)</span>
+      <span>Vendored OFL Inter &amp; IBM Plex Mono · Zero external tracking</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:58102/",
+  "runs": {
+    "desktop": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "badHttp": [],
+      "touchViolations": [],
+      "initMetrics": {
+        "openDetails": 0,
+        "overflowX": 0,
+        "scrollH": 3705,
+        "innerH": 900
+      },
+      "jsFrameMs": {
+        "callbackP95": 13.5
+      }
+    },
+    "mobile": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "badHttp": [],
+      "touchViolations": [],
+      "initMetrics": {
+        "openDetails": 0,
+        "overflowX": 0,
+        "scrollH": 5379,
+        "innerH": 844
+      },
+      "jsFrameMs": {
+        "callbackP95": 0
+      }
+    }
+  },
+  "failures": []
+}

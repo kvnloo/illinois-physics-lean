@@ -1,0 +1,46 @@
+{
+  "films": [
+    {
+      "id": "film-lean",
+      "index": 0,
+      "kind": "film",
+      "number": "Film 1",
+      "duration": "0:45",
+      "status": "Rendered · music only",
+      "title": "Proving physics & catching hidden assumptions",
+      "summary": "Twelve UIUC mechanics, E&M, relativity, and quantum proofs paired against concrete refuted misconceptions in Lean 4.",
+      "src": "media/film-lean-misconceptions.mp4",
+      "poster": "media/film-lean-misconceptions.webp",
+      "canvasKind": "lean",
+      "jumpTab": "uiuc"
+    },
+    {
+      "id": "film-godel",
+      "index": 1,
+      "kind": "simulation",
+      "number": "Film 2",
+      "duration": "0:56",
+      "status": "Rendered · music only",
+      "title": "When light cones tip past dt = 0",
+      "summary": "Radial light-cone tipping at r_c = arcsinh(1), closed null teardrops, and why NCC needs Cauchy horizons to block CTCs.",
+      "src": "media/film-godel-raychaudhuri.mp4",
+      "poster": "media/film-godel-raychaudhuri.webp",
+      "canvasKind": "godel",
+      "jumpTab": "godel"
+    },
+    {
+      "id": "film-physlib",
+      "index": 2,
+      "kind": "audit",
+      "number": "Film 3",
+      "duration": "2:00",
+      "status": "Rendered · music only",
+      "title": "Three misformalizations caught in Physlib",
+      "summary": "Motzkin quartic Higgs obstruction, unnormalized 1/n quantum capacity sSup collapse, and signed-mass RigidBody 3.",
+      "src": "media/film-physlib-discoveries.mp4",
+      "poster": "media/film-physlib-discoveries.webp",
+      "canvasKind": "physlib",
+      "jumpTab": "qi"
+    }
+  ]
+}
