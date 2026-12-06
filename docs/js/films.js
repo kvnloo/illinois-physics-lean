@@ -39,6 +39,11 @@ export function initFilms(rootGrid, rootDots, filmsCfg, onJumpLab) {
   const dots = [...rootDots.querySelectorAll("button")];
 
   function select(idx) {
+    if (!reduced && idx !== active) {
+      rootGrid.classList.remove("is-swapped");
+      void rootGrid.offsetWidth;
+      rootGrid.classList.add("is-swapped");
+    }
     active = idx;
     cards.forEach((c, i) => c.classList.toggle("is-active", i === idx));
     picks.forEach((p, i) => p.setAttribute("aria-pressed", String(i === idx)));
