@@ -79,8 +79,11 @@ export function initFilms(rootGrid, rootDots, filmsCfg, onJumpLab) {
   rootGrid.querySelectorAll("canvas[data-film-canvas]").forEach((cv) => {
     const kind = cv.dataset.filmCanvas;
     const ctx = cv.getContext("2d");
+    // R5 RENDER: backing store is 2x (960x540) so the featured player stays crisp; drawing code keeps 480x270 logical units
+    cv.width = 960; cv.height = 540;
     animFns.push((tSec) => {
-      const w = cv.width, h = cv.height;
+      ctx.setTransform(2, 0, 0, 2, 0, 0);
+      const w = 480, h = 270;
       ctx.clearRect(0, 0, w, h);
       const grad = ctx.createLinearGradient(0, 0, 0, h);
       grad.addColorStop(0, "#0A172D");

@@ -8,7 +8,7 @@
 :root {
   --navy: #0B162A;
   --navy-2: #13294B;
-  --navy-deep: #07101E;
+  --navy-deep: #08111F;
   --copper: #C84426;
   --copper-h: #A9351B;
   --copper-bright: #F06A4B;
@@ -187,7 +187,8 @@ figure.film:not(.is-active) .film-badge, figure.film:not(.is-active) .film-say {
 figure.film:not(.is-active) .film-cap { padding: 8px 14px 10px; justify-content: center; gap: 2px; }
 figure.film:not(.is-active) .film-pick { font-size: 15px; min-height: 0; padding: 2px 0; }
 figure.film.is-active .film-pick { font-size: clamp(18px, 1.7vw, 22px); }
-figure.film.is-active .film-cap { padding: 18px 22px 22px; }
+figure.film.is-active .film-cap { padding: 18px 22px 22px; background: linear-gradient(180deg, rgba(19, 41, 75, .6), rgba(19, 41, 75, 0) 88%); }
+figure.film.is-active { box-shadow: 0 18px 44px rgba(0, 0, 0, .4), 0 0 0 1px rgba(200, 68, 38, .35), 0 0 36px rgba(200, 68, 38, .12); }
 figure.film.is-active .film-say { font-size: 14.5px; max-width: 62ch; }
 /* R3 MOTION: selecting a film swaps the featured card with a 420 ms ease-out rise (transform + opacity only); rail thumbs lift */
 @keyframes film-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
