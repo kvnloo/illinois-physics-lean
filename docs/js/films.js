@@ -43,6 +43,10 @@ export function initFilms(rootGrid, rootDots, filmsCfg, onJumpLab) {
     cards.forEach((c, i) => c.classList.toggle("is-active", i === idx));
     picks.forEach((p, i) => p.setAttribute("aria-pressed", String(i === idx)));
     dots.forEach((d, i) => d.setAttribute("aria-pressed", String(i === idx)));
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      const c = cards[idx];
+      rootGrid.scrollTo({ left: c.offsetLeft - (rootGrid.clientWidth - c.clientWidth) / 2, behavior: reduced ? "auto" : "smooth" });
+    }
   }
 
   picks.forEach((btn, i) => {
@@ -52,6 +56,19 @@ export function initFilms(rootGrid, rootDots, filmsCfg, onJumpLab) {
     });
   });
   dots.forEach((btn, i) => btn.addEventListener("click", () => select(i)));
+  cards.forEach((c, i) => c.addEventListener("click", (e) => { if (i !== active && !e.target.closest("video")) select(i); }));
+  rootGrid.addEventListener("scroll", () => {
+    if (!window.matchMedia("(max-width: 900px)").matches) return;
+    const mid = rootGrid.scrollLeft + rootGrid.clientWidth / 2;
+    let best = 0, bd = 1e9;
+    cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.clientWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    if (best !== active) {
+      active = best;
+      cards.forEach((c, i) => c.classList.toggle("is-active", i === best));
+      picks.forEach((p, i) => p.setAttribute("aria-pressed", String(i === best)));
+      dots.forEach((d, i) => d.setAttribute("aria-pressed", String(i === best)));
+    }
+  }, { passive: true });
 
   // Animated physics preview canvases for film slots awaiting MP4s
   rootGrid.querySelectorAll("canvas[data-film-canvas]").forEach((cv) => {
