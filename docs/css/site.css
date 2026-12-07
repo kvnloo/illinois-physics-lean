@@ -62,8 +62,8 @@ code, pre { font-family: var(--mono); }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; border-radius: var(--r-sm); }
 
-.skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--white); color: var(--ink); padding: 10px 14px; border-radius: var(--r); }
-.skip:focus { left: 8px; }
+.skip { position: absolute; left: 8px; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; top: 8px; z-index: 100; background: var(--white); color: var(--ink); padding: 10px 14px; border-radius: var(--r); }
+.skip:focus { clip-path: none; width: auto; height: auto; overflow: visible; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
 
 /* ---------- Top Navigation Bar ---------- */
