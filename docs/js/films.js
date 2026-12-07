@@ -48,6 +48,7 @@ export function initFilms(rootGrid, rootDots, filmsCfg, onJumpLab) {
     cards.forEach((c, i) => c.classList.toggle("is-active", i === idx));
     picks.forEach((p, i) => p.setAttribute("aria-pressed", String(i === idx)));
     dots.forEach((d, i) => d.setAttribute("aria-pressed", String(i === idx)));
+    cards.forEach((c, i) => { if (i !== idx) c.querySelector("video")?.pause(); });
     if (window.matchMedia("(max-width: 900px)").matches) {
       const c = cards[idx];
       rootGrid.scrollTo({ left: c.offsetLeft - (rootGrid.clientWidth - c.clientWidth) / 2, behavior: reduced ? "auto" : "smooth" });
