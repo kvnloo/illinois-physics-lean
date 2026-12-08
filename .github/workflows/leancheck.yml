@@ -1,31 +1,22 @@
-name: Lean build and leancheck
+name: Lean build
 
 on:
+  pull_request:
+  push:
+    branches: [main, v0-public]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  verify:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Require a read-only upstream checkout token
-        env:
-          LEANCHECK_READ_TOKEN: ${{ secrets.LEANCHECK_READ_TOKEN }}
-        run: test -n "$LEANCHECK_READ_TOKEN" || { printf '%s\n' 'Set LEANCHECK_READ_TOKEN for the private upstream checker.' >&2; exit 1; }
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          repository: harshmoney123/physics-agent
-          ref: 4be76aba1f2370d06c8d647cd58ccf5fb226f3b9
-          token: ${{ secrets.LEANCHECK_READ_TOKEN }}
-          persist-credentials: false
-          path: .lake/upstream
-          sparse-checkout: prover/leancheck
       - name: Install Lean launcher
         run: |
           curl --fail --silent --show-error --location --output "$RUNNER_TEMP/elan-init.sh" https://raw.githubusercontent.com/leanprover/elan/v4.1.2/elan-init.sh
@@ -33,5 +24,5 @@ jobs:
           printf '%s\n' "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the relevant Mathlib artifacts
         run: bash scripts/cache.sh
-      - name: Run the same check as on Boat
-        run: bash scripts/verify.sh .lake/upstream/prover/leancheck
+      - name: Check the proofs and counterexamples
+        run: lake build

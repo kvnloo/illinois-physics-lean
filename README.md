@@ -1,8 +1,10 @@
 # Illinois Physics in Lean
 
-**Private v0 draft. AI-assisted. Human review is pending.** This independent project is not University of Illinois course material. The exercise statements, Lean proofs, wrong answers, and runner were drafted with an AI coding assistant. A passing build checks the mathematics as stated. It does not check whether an assumption is physically appropriate or a prompt teaches the intended idea.
+By **Kevin Rajan**. This independent v0 worksheet pairs 12 introductory physics exercises with Lean proofs and 12 concrete counterexamples to common wrong answers. It draws on University of Illinois course topics but is not official course material.
 
-Start with [exercise 01](IllinoisPhysics.lean) if you are reviewing for Illinois Mathematics Lab. A cart moving at constant velocity travels the same signed displacement in successive equal time intervals. Replace its position with `x(t) = t²` and compare `[0,1]` with `[1,2]`. The distances are 1 and 3. Which assumption rules out the second trajectory? Ask students to explain that before they look at the Lean proof.
+Start with the [one-page student handout](IML-HANDOUT-01.md) for exercise 01: when do equal time intervals give equal signed displacements?
+
+**AI assistance:** The exercise statements, proofs, wrong-answer examples, and checker runner were drafted with an AI coding assistant. Lean verifies the mathematics as stated; it does not judge whether the assumptions model the physics or whether the exercise teaches the intended idea.
 
 ## Exercises
 
@@ -27,25 +29,21 @@ Topic sources are the public Fall 2026 Course Explorer descriptions for [PHYS 21
 
 ## Run the checks
 
-Install [Elan](https://github.com/leanprover/elan), Git, and Python 3. Run these commands from the repository root:
+Install [Elan](https://github.com/leanprover/elan) and Git. From the repository root, run:
 
 ```sh
 bash scripts/cache.sh
 lake build
 ```
 
-The second command checks the 12 derivations and 12 counterexample proofs. To also run the exact `physics-agent` verifier, use an authorized checkout of [the upstream merge](https://github.com/harshmoney123/physics-agent/pull/1) at `4be76aba1f2370d06c8d647cd58ccf5fb226f3b9`:
+The pinned Lean toolchain and Mathlib revision are in `lean-toolchain` and `lake-manifest.json`. `lake build` checks all 12 derivations and 12 counterexample proofs with warnings treated as errors. GitHub Actions runs the same two commands; neither requires a private dependency or token.
 
-```sh
-bash scripts/verify.sh /path/to/physics-agent/prover/leancheck
-```
-
-A healthy run accepts a proof and rejects a concrete wrong answer for each exercise. Use `--case equalDisplacement` for one pair. The runner counts rejection only when Lean reaches the intended impossible goal. A missing import, failed kernel replay, or checker timeout is a test failure. It checks the actual exercise source, not a wrapper around an imported proof. Since the reference and positive candidate are the same source, matching fingerprints here do not measure proof generation or grading of arbitrary student submissions. Run only on reviewed inputs; this is not an untrusted-code grading service.
-
-The manually dispatched GitHub Actions workflow uses the same entry point. It requires `LEANCHECK_READ_TOKEN`, a repository secret with read-only access to the private upstream checkout. The checker is not vendored. Do not add a broad account token or paste credentials into a ticket.
+The optional `scripts/verify.sh` runner is for maintainers who already have a compatible `leancheck` checkout. It is not part of the student build or CI and is not an untrusted-code grading service.
 
 ## Fit with Physlib
 
 This is a worksheet with misconception cases, not a second physics library. The starting point for exercises 07–08 is Physlib's [harmonic oscillator energy development](https://github.com/leanprover-community/physlib/blob/5945c11046b28487ea079211cfb2639eb4018a43/Physlib/ClassicalMechanics/HarmonicOscillator/Solution/Energy.lean). For 10, compare our two-coordinate calculation with [Physlib's boost action](https://github.com/leanprover-community/physlib/blob/5945c11046b28487ea079211cfb2639eb4018a43/Physlib/Relativity/LorentzGroup/Boosts/Apply.lean). Its [one-dimensional plane waves](https://github.com/leanprover-community/physlib/blob/5945c11046b28487ea079211cfb2639eb4018a43/Physlib/QuantumMechanics/HilbertSpaces/OneDimension/PlaneWaves.lean) give the richer setting for 12. We use the same Lean and Mathlib release but keep the student build independent of Physlib. A survey of that snapshot found related library developments in Physlib and PhyslibAlpha, but no comparable exercise set with paired wrong answers. The set does not propose adding these scalar exercises to either library.
 
-Before any sharing, a human reviewer should check the statement, premises, units, intended misconception, and proof for each exercise against the sources. Confirm the release license separately. For any future upstream change, follow [Physlib's AI policy](https://github.com/leanprover-community/physlib/blob/master/AI-POLICY.md) and [mathlib's contribution rules](https://leanprover-community.github.io/contribute/index.html#use-of-ai). Humans write all reviewer communication in their own words. No public post or contribution is part of this draft.
+## License
+
+[Apache License 2.0](LICENSE).
